@@ -47,9 +47,9 @@ Explanation: Reads 01 from right to left. Therefore it is not a palindrome.
 ## Solution
 
 **Language:** Python  
-**Runtime:** 17 ms (beats 32.45%)  
-**Memory:** 19.2 MB (beats 28.59%)  
-**Submitted:** 2026-12-08T15:30:50.757Z  
+**Runtime:** 13 ms (beats 62.03%)  
+**Memory:** 19 MB (beats 94.59%)  
+**Submitted:** 2026-12-08T15:33:40.774Z  
 
 ```py
 class Solution:
