@@ -1,6 +1,7 @@
 name: Auto-Sort Solutions by DSA Pattern
 
 on:
+  workflow_dispatch:
   push:
     branches: [main, master]
     paths:
@@ -8,6 +9,10 @@ on:
       - 'codechef/**'
       - 'LeetCode/**'
       - 'CodeChef/**'
+
+concurrency:
+  group: pattern-sorter
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -18,6 +23,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Sort solutions into Patterns folders
         run: |
@@ -32,7 +39,8 @@ jobs:
               "Binary-Search": ["binary search"],
               "Backtracking": ["backtracking", "recursion"],
               "Stacks-and-Queues": ["stack", "queue", "monotonic stack", "heap", "priority queue"],
-              "Arrays-and-Hashing": ["array", "hash table", "hashing", "string", "matrix"]
+              "Arrays-and-Hashing": ["array", "hash table", "hashing", "string", "matrix"],
+              "Math": ["math", "number theory", "geometry", "bit manipulation"]
           }
 
           CODE_EXTS = {".py", ".cpp", ".c", ".java", ".js", ".ts", ".go", ".rs"}
@@ -70,5 +78,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add Patterns/
-          git diff --staged --quiet || git commit -m "chore: organize solutions by DSA pattern"
-          git push
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: organize solutions by DSA pattern"
+            for i in 1 2 3; do
+              git pull --rebase origin "${GITHUB_REF_NAME}" && git push && break
+              sleep 2
+            done
+          fi
