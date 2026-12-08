@@ -1,0 +1,74 @@
+name: Auto-Sort Solutions by DSA Pattern
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'leetcode/**'
+      - 'codechef/**'
+      - 'LeetCode/**'
+      - 'CodeChef/**'
+
+permissions:
+  contents: write
+
+jobs:
+  organize-patterns:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sort solutions into Patterns folders
+        run: |
+          python3 - << 'EOF'
+          import os, shutil, re
+
+          PATTERNS = {
+              "Graphs": ["graph", "breadth-first search", "depth-first search", "bfs", "dfs", "shortest path", "topological sort", "union find", "dijkstra"],
+              "Dynamic-Programming": ["dynamic programming", "memoization", "knapsack", "dp"],
+              "Trees": ["tree", "binary tree", "binary search tree", "trie", "segment tree"],
+              "Sliding-Window-and-Two-Pointers": ["sliding window", "two pointers"],
+              "Binary-Search": ["binary search"],
+              "Backtracking": ["backtracking", "recursion"],
+              "Stacks-and-Queues": ["stack", "queue", "monotonic stack", "heap", "priority queue"],
+              "Arrays-and-Hashing": ["array", "hash table", "hashing", "string", "matrix"]
+          }
+
+          CODE_EXTS = {".py", ".cpp", ".c", ".java", ".js", ".ts", ".go", ".rs"}
+
+          for root, _, files in os.walk("."):
+              if ".git" in root or "Patterns" in root or ".github" in root:
+                  continue
+              readme_text = ""
+              code_files = []
+              for f in files:
+                  if f.lower() == "readme.md":
+                      with open(os.path.join(root, f), "r", encoding="utf-8", errors="ignore") as rf:
+                          readme_text = rf.read().lower()
+                  elif os.path.splitext(f)[1] in CODE_EXTS:
+                      code_files.append(f)
+
+              if not code_files:
+                  continue
+
+              matched_pattern = "General"
+              for pattern, keywords in PATTERNS.items():
+                  if any(re.search(rf"\b{re.escape(kw)}\b", readme_text) for kw in keywords):
+                      matched_pattern = pattern
+                      break
+
+              problem_folder = os.path.basename(root)
+              dest_dir = os.path.join("Patterns", matched_pattern, problem_folder)
+              os.makedirs(dest_dir, exist_ok=True)
+              for cf in code_files:
+                  shutil.copy2(os.path.join(root, cf), os.path.join(dest_dir, cf))
+          EOF
+
+      - name: Commit organized pattern folders
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add Patterns/
+          git diff --staged --quiet || git commit -m "chore: organize solutions by DSA pattern"
+          git push
