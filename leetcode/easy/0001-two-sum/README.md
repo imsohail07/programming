@@ -60,14 +60,14 @@ The sum of `nums[0]` and `nums[1]` is `3 + 3 = 6`, which equals the target. Ther
 ## Solution
 
 **Language:** Python  
-**Runtime:** 1 ms (beats 67.77%)  
-**Memory:** 20.3 MB (beats 41.47%)  
-**Submitted:** 2026-12-08T15:23:40.818Z  
+**Runtime:** 0 ms  
+**Memory:** 19 MB  
+**Submitted:** 2026-12-08T15:23:49.267Z  
 
 ```py
 class Solution:
     def twoSum(self, nums: list[int], target: int) -> list[int]:
-        seen = {}  # Maps value -> index
+        seen = {} 
         
         for i, num in enumerate(nums):
             complement = target - num
