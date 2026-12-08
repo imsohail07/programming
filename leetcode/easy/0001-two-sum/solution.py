@@ -1,6 +1,6 @@
 class Solution:
     def twoSum(self, nums: list[int], target: int) -> list[int]:
-        seen = {}  # Maps value -> index
+        seen = {} 
         
         for i, num in enumerate(nums):
             complement = target - num
