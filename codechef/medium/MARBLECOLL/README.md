@@ -56,10 +56,21 @@ Output
 **Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T14:57:26.008Z  
+**Submitted:** 2026-12-09T15:12:18.304Z  
 
 ```py
 # cook your dish here
+
+t=int(input())
+for _ in range(t):
+    n=int(input())
+    a=list(map(int,input().split()))
+    a.sort()
+    ans=sum(a)
+    for i in range(n):
+        cost=a[i]+(n-1)*2*a[i]
+        ans=min(ans,cost)
+    print(ans)
 
 ```
 
