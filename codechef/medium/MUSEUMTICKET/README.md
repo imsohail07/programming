@@ -54,10 +54,21 @@ Output
 **Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T14:54:42.269Z  
+**Submitted:** 2026-12-09T14:55:19.254Z  
 
 ```py
 # cook your dish here
+
+t=int(input())
+for _ in range(t):
+    n=int(input())
+    a=list(map(int,input().split()))
+    ans=0
+    mn=float('inf')
+    for i in range(n):
+        mn=min(mn,a[i])
+        ans+=mn
+    print(ans)
 
 ```
 
