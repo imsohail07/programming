@@ -60,9 +60,9 @@ For example, on the whole string `0110` Alice can delete the first block, which 
 ## Solution
 
 **Language:** Python  
-**Runtime:** 0.10 s  
+**Runtime:** 0.11 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-23T15:51:25.729Z  
+**Submitted:** 2026-12-23T15:56:08.042Z  
 
 ```py
 # cook your dish here
